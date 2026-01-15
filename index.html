@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Aventurier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MENU DE DÉMARRAGE -->
+    <div id="start-menu">
+        <div id="start-menu-bg"></div>
+        <div id="start-menu-content">
+            <h1>Aventurier</h1>
+            <button id="btn-play">Jouer</button>
+            <button id="btn-controls">Paramètres de commande</button>
+        </div>
+    </div>
+    <!-- MENU COMMANDES -->
+    <div id="controls-menu">
+        <div id="controls-menu-bg"></div>
+        <div id="controls-menu-content">
+            <h2>Paramètres de commande</h2>
+            <form id="controls-form">
+                <label>Haut : <input type="text" id="key-up" maxlength="1" value="z"></label><br>
+                <label>Bas : <input type="text" id="key-down" maxlength="1" value="s"></label><br>
+                <label>Gauche : <input type="text" id="key-left" maxlength="1" value="q"></label><br>
+                <label>Droite : <input type="text" id="key-right" maxlength="1" value="d"></label><br>
+                <label>Attaque : <input type="text" id="key-attack" maxlength="1" value="clic droit"></label><br>
+                <label>Inventaire : <input type="text" id="key-inventaire" maxlength="1" value="i"></label><br>
+                <label>Ouvrir (coffre/pièce) : <input type="text" id="key-open" maxlength="1" value="e"></label><br>
+            </form>
+            <button id="btn-controls-ok">OK</button>
+        </div>
+    </div>
+    <div id="game-container">
+        <div id="map-inner">
+            <img id="map-sol" src="donjon/sol première salle du donjon.png" class="map-layer">
+            <img id="player" src="images/aventurier vue de face.png" style="position:absolute;">
+            <img id="map-mur" src="donjon/mur première salle du donjon.png" class="map-layer">
+        </div>
+    </div>
+    <canvas id="collision" width="1024" height="1536" style="display:none;"></canvas>
+    <!-- Interface stats aventurier -->
+    <div id="player-stats-ui">
+        <img id="player-stats-bg" src="images/interface aventurier stat.png" alt="Interface stats" />
+        <div id="player-hp-bar">
+            <img id="player-hp-fill" src="images/bar pv.png" alt="PV" />
+        </div>
+        <div id="player-mana-bar">
+            <img id="player-mana-fill" src="images/bar mana.png" alt="Mana" />
+        </div>
+    </div>
+    <div id="gameover-overlay">
+        <div id="gameover-bg"></div>
+        <img id="gameover-img" src="élément de menu/fin de partie/game over.png" alt="Game Over">
+    </div>
+    <div id="inventary-overlay">
+        <img src="élément de menu/inventaire/menu rpg.png" alt="Inventaire" id="inventary-img">
+        <div id="inventory-grid">
+            <div class="slot" id="slot-1"></div>
+            <div class="slot" id="slot-2"></div>
+            <div class="slot" id="slot-3"></div>
+            <div class="slot" id="slot-4"></div>
+            <div class="slot" id="slot-5"></div>
+            <div class="slot" id="slot-6"></div>
+            <div class="slot" id="slot-7"></div>
+            <div class="slot" id="slot-8"></div>
+            <div class="slot" id="slot-9"></div>
+            <div class="slot" id="slot-10"></div>
+            <div class="slot" id="slot-11"></div>
+            <div class="slot" id="slot-12"></div>
+            <div class="slot" id="slot-helmet"></div>
+            <div class="slot" id="slot-weapon"></div>
+            <div class="slot" id="slot-armor"></div>
+            <div class="slot" id="slot-shield"></div>
+            <div class="slot" id="slot-ring"></div>
+            <div class="slot" id="slot-boots"></div>
+
+        <!-- Ajoute autant de slots que tu veux -->
+        </div>
+        <!-- Barres de stats dans l'inventaire -->
+        <div id="inventory-stats">
+            <div class="stat-bar hp-bar">
+                <div class="stat-bar-fill" id="inv-hp-bar"></div>
+            </div>
+            <div class="stat-bar defense-bar">
+                <div class="stat-bar-fill" id="inv-defense-bar"></div>
+            </div>
+            <div class="stat-bar luck-bar">
+                <div class="stat-bar-fill" id="inv-luck-bar"></div>
+            </div>
+            <div class="stat-bar strong-bar">
+                <div class="stat-bar-fill" id="inv-strong-bar"></div>
+            </div>
+            <div class="stat-bar speed-bar">
+                <div class="stat-bar-fill" id="inv-speed-bar"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

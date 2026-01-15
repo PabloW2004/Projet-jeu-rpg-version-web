@@ -1,0 +1,292 @@
+body {
+    margin: 0;
+    background-color: #f0e4d7;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;   /* taille de la fenêtre visible */
+    height: 600px;  /* taille de la fenêtre visible */
+    overflow: hidden;
+}
+
+#map-inner {
+    position: absolute;
+    width: 1024px;
+    height: 1536px;
+    left: 0;
+    top: 0;
+}
+
+.map-layer, #player {
+    position: absolute;
+}
+
+.map-layer {
+    left: 0;
+    top: 0;
+    width: 1024px;
+    height: 1536px;
+    pointer-events: none; /* pour que la souris passe à travers */
+}
+
+#player {
+    width: 64px;
+    height: auto;
+    z-index: 2;
+    position: absolute;
+}
+
+#skeleton {
+    width: 64px;
+    height: auto;
+    z-index: 2;
+    position: absolute;
+}
+
+#map-sol {
+    z-index: 1;
+}
+
+#map-mur {
+    z-index: 200;
+}
+
+#skeleton-hpbar {
+    position: absolute;
+    z-index: 1000; /* valeur très haute pour être au-dessus de tout */
+    pointer-events: none; /* pour ne pas gêner la souris */
+}
+
+#player-stats-ui {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+    width: 180px; /* adapte à la taille de ton interface */
+    height: 180px; /* adapte à la taille de ton interface */
+    pointer-events: none;
+}
+
+#player-stats-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+}
+
+#player-hp-bar, #player-mana-bar {
+    position: absolute;
+    left: 52.5px;  /* ajuste selon ton interface */
+    width: 107px; /* largeur max de la barre */
+    height: 12px; /* hauteur de la barre */
+    overflow: hidden;
+    z-index: 2;
+}
+
+#player-hp-bar {
+    top:45px; /* ajuste selon ton interface */
+}
+
+#player-mana-bar {
+    top: 75px; /* ajuste selon ton interface */
+}
+
+#player-hp-fill, #player-mana-fill {
+    width: 107px; /* largeur max de la barre */
+    height: 12px;
+    display: block;
+}
+
+#player-hp-fill {
+    transform-origin: left; /* ← change "right" en "left" */
+    transition: transform 0.2s;
+    display: block;
+}
+
+#gameover-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    pointer-events: none;
+    display: none;
+}
+
+#gameover-bg {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); /* assombrissement */
+    top: 0; left: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#gameover-img {
+    position: absolute;
+    left: 50%; top: 40%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 1s;
+    max-width: 80vw;
+    max-height: 40vh;
+}
+
+#inventary-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.4);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;         /* ← masqué mais présent */
+    pointer-events: none;       /* ← pas cliquable quand masqué */
+    transition: visibility 0s, opacity 0.2s;
+    opacity: 0;
+}
+#inventary-overlay.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+}
+#inventary-img {
+    width: 800px; /* adapte à la taille de ton interface */
+    height: auto;
+    z-index: 1000;
+    pointer-events: none; /* pour que la souris passe à travers */
+}
+#inventory-grid {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    z-index: 2000; /* valeur haute pour être au-dessus de tout */
+}
+.slot {
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid #aaa;
+    border-radius: 6px;
+    position: relative;
+    z-index: 3000; /* valeur haute pour être au-dessus de tout */
+}
+.item {
+    width: 44px;
+    height: 44px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: grab;
+    position: absolute;
+    top: 2px; left: 2px;
+}
+.coffre {
+    width: 48px;
+    height: 48px;
+    position: absolute;
+    z-index: 5;
+}
+#slot-1  { position: absolute; left: -332.5px;  top: 54.5px; }
+#slot-2  { position: absolute; left: -260.5px; top: 54.5px; }
+#slot-3  { position: absolute; left: -188.5px; top: 54.5px; }
+#slot-4  { position: absolute; left: -332.5px; top: 126.5px; }
+#slot-5  { position: absolute; left: -260.5px;  top: 126.5px; }
+#slot-6  { position: absolute; left: -188.5px; top: 126.5px; }
+#slot-7  { position: absolute; left: -332.5px; top: 198.5px; }
+#slot-8  { position: absolute; left: -260.5px; top: 198.5px; }
+#slot-9  { position: absolute; left: -188.5px;  top: 198.5px; }
+#slot-10 { position: absolute; left: -332.5px; top: 270px; }
+#slot-11 { position: absolute; left: -260.5px; top: 270px; }
+#slot-12 { position: absolute; left: -188.5px; top: 270px; }
+#slot-helmet { position: absolute; left: 41.5px; top: -5.7px; }
+#slot-weapon { position: absolute; left: -68.5px; top: 110.3px; }
+#slot-armor { position: absolute; left: 43px; top: 142px; }
+#slot-shield { position: absolute; left: 135px; top: 178.5px; }
+#slot-ring { position: absolute; left: -68.5px; top: 201.5px; }
+#slot-boots { position: absolute; left: 41.5px; top: 262.5px; }
+#inventory-stats {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    z-index: 2001;
+    pointer-events: none; /* valeur haute pour être au-dessus de tout */
+}
+.hp-bar      { position: absolute; left: 846.3px;  top: 142px; }
+.defense-bar { position: absolute; left: 848.3px;  top: 210.7px; }
+.strong-bar    { position: absolute; left: 848.3px;  top: 279px; }
+.luck-bar  { position: absolute; left: 848.5px;  top: 348.5px; }
+.speed-bar   { position: absolute; left: 848.5px;  top: 421.33px; }
+/* Barres de stats inventaire */
+.stat-bar {
+    position: absolute;
+    width: 133.7px;      /* adapte à la largeur de ton image verte */
+    height: 9px;      /* adapte à l'épaisseur voulue */
+    overflow: hidden;
+    background: transparent;
+    border-radius: 6px;
+}
+
+.stat-bar-fill {
+    position: absolute;
+    left: 0; top: 0;
+    height: 100%;
+    width: 0;
+    background: url('élément de menu/inventaire/barre stat verte.png') left center no-repeat;
+    background-size: 100% 100%;
+    z-index: 1;
+    border-radius: 6px;
+    transition: width 0.2s;
+}
+.equipement-img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    cursor: grab;
+    z-index: 3002;
+    user-select: none;
+}
+
+.piece {
+    pointer-events: none;
+    transition: filter 0.2s, opacity 0.3s;
+}
+#start-menu, #controls-menu {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw; height: 100vh;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#start-menu-bg, #controls-menu-bg {
+    position: absolute;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.7);
+    top: 0; left: 0;
+    z-index: 1;
+}
+#start-menu-content, #controls-menu-content {
+    position: relative;
+    z-index: 2;
+    background: #fff;
+    padding: 40px 60px;
+    border-radius: 16px;
+    box-shadow: 0 0 30px #0008;
+    text-align: center;
+}
+#start-menu { display: flex; }
+#controls-menu { display: none; }
+#controls-form label { display: block; margin: 10px 0; }
+#controls-form input { width: 40px; text-align: center; }
